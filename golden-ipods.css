@@ -5,35 +5,17 @@
    ================================================================= */
 
 /* ---- landing page: curved gold title and the click wheel menu ---- */
-.gi-curved { width: min(620px, 100%); margin: 3rem auto -1.5rem; padding: 0; }
+.gi-curved { width: min(430px, 86%); margin: 3rem auto -1.4rem; padding: 0; }
 .gi-curved svg { display: block; width: 100%; height: auto; overflow: visible; }
 .gi-curved text {
   font-family: var(--font); font-size: 48px; letter-spacing: 1px;
   fill: #c0a963; stroke: #c0a963; stroke-width: 1.8px; stroke-linejoin: round; paint-order: stroke;
 }
 
-/* the golden iPod whose screen is the menu (screen colours taken from the pink iPod) */
-.gi-hero { position: relative; width: min(260px, 64vw); margin: 0.5rem auto 1.5rem; animation: fadeIn 1.5s ease-in-out; }
-.gi-hero > img { display: block; width: 100%; height: auto; max-width: none; filter: drop-shadow(3px 6px 6px rgba(0, 0, 0, 0.25)); }
-.gi-hero-screen {
-  --gi-lcd: #c5d7e8; --gi-lcd-ink: #2b2d6e;
-  position: absolute; left: 14.3%; top: 6.9%; width: 71.4%; height: 28%;
-  container-type: inline-size; display: flex; flex-direction: column; overflow: hidden;
-  border-radius: 4%; background: var(--gi-lcd); color: var(--gi-lcd-ink); text-align: left;
-}
-.gi-hero-bar {
-  flex: 0 0 15%; display: flex; align-items: center; justify-content: center;
-  font-size: 6.4cqw; border-bottom: 1px solid var(--gi-lcd-ink);
-}
-.gi-hero-screen a {
-  flex: 1 1 0; display: flex; align-items: center; justify-content: space-between;
-  padding: 0 4cqw; font-size: 6.4cqw; color: var(--gi-lcd-ink); text-decoration: none; white-space: nowrap;
-}
-.gi-hero-screen a::after { content: ">"; }
-/* first line looks selected, like a real iPod, until another line is pointed at */
-.gi-hero-screen:not(:hover):not(:focus-within) a:first-of-type,
-.gi-hero-screen a:hover, .gi-hero-screen a:focus-visible { background: var(--gi-lcd-ink); color: var(--gi-lcd); outline: none; }
-.gi-links { line-height: 2.2; margin-bottom: 7rem; }
+/* The menu page reuses the home page iPod classes from style.css (same size, same
+   screen menu). Only the screen position differs, measured on golden-ipod-front. */
+.gi-curved + .ipod-container { margin-top: 0; padding-top: 0; min-height: 0; }
+.gi-gold-device .ipod-screen-menu { left: 14.3%; top: 6.9%; width: 71.4%; height: 28%; border-radius: 4%; }
 
 /* ---- category pages ---- */
 .gi-all {
@@ -108,6 +90,7 @@
 /* ---- phones and small screens: one iPod in the middle, swipe sideways for the next ---- */
 .gi-swipe, .gi-count { display: none; }
 @media (max-width: 600px) {
+  .gi-curved { margin-bottom: -0.4rem; }
   .gi-swipe { display: block; margin-top: 0; }
   .gi-count { display: block; text-align: center; font-size: 0.85rem; color: var(--blue); margin: 0 auto 2rem; }
   .gi-all { margin-bottom: 1rem; }
